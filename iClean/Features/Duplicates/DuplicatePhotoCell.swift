@@ -83,3 +83,15 @@ struct DuplicatePhotoCell: View {
         }
     }
 }
+
+struct DuplicatePhotoCell_Previews: PreviewProvider {
+    static var previews: some View {
+        Group {
+            if let asset = PHAsset.fetchAssets(with: .image, options: nil).firstObject {
+                DuplicatePhotoCell(asset: asset, isSelected: true) { }
+            } else {
+                Text("No photo library asset available for preview.")
+            }
+        }
+    }
+}

@@ -141,3 +141,15 @@ struct PhotoPreviewView: View {
         return formatter.string(from: date)
     }
 }
+
+struct PhotoPreviewView_Previews: PreviewProvider {
+    static var previews: some View {
+        Group {
+            if let asset = PHAsset.fetchAssets(with: .image, options: nil).firstObject {
+                PhotoPreviewView(asset: asset)
+            } else {
+                Text("No photo library asset available for preview.")
+            }
+        }
+    }
+}

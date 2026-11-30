@@ -36,7 +36,7 @@ enum AppTheme {
 /// Retro "sticker" treatments: a bold ink outline with a hard offset shadow.
 extension View {
     /// Adds a rounded filled panel, ink outline, and fixed offset shadow behind the view.
-    func retroPanel(fill: Color = AppTheme.cream, cornerRadius: CGFloat = 14) -> some View {
+    func retroPanel(fill: Color = AppTheme.lavenderPurple, cornerRadius: CGFloat = 14) -> some View {
         background(
             ZStack {
                 RoundedRectangle(cornerRadius: cornerRadius)
