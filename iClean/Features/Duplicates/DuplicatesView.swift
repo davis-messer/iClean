@@ -17,7 +17,7 @@ struct DuplicatePhotosView: View {
 
     var body: some View {
         ZStack {
-            // Transparent so ContentView's graph-paper background shows through.
+            // Transparent so ContentView's lime background shows through.
             Color.clear
 
             // Choose the scan-progress, empty-results, or populated-results presentation.
@@ -40,12 +40,14 @@ struct DuplicatePhotosView: View {
                     .retroPanel()
                 } else if viewModel.duplicateGroups.isEmpty {
                     VStack(spacing: 20) {
-                        Image(systemName: viewModel.hasScanned ? "checkmark.circle.fill" : "photo.stack")
-                            .font(.system(size: 80))
-                            .foregroundColor(viewModel.hasScanned ? AppTheme.tangerineOrange : AppTheme.ink.opacity(0.5))
+                        Image(systemName: viewModel.hasScanned ? "checkmark" : "photo.stack")
+                            .font(.system(size: 48))
+                            .foregroundColor(Color.white)
+                            .frame(width: 90, height: 90)
+                            .retroCircle(fill: viewModel.hasScanned ? AppTheme.oliveGreen : AppTheme.plumPurple)
                         Text(viewModel.hasScanned ? "No Duplicates Found" : "Find Duplicate Photos")
                             .font(.title2.bold())
-                            .foregroundColor(AppTheme.ink)
+                            .foregroundColor(Color.black)
                         Text(viewModel.hasScanned ? "Your library is clean!" : "Scan your photo library to find duplicate images")
                             .font(.subheadline)
                             .foregroundColor(AppTheme.ink.opacity(0.6))
@@ -56,9 +58,9 @@ struct DuplicatePhotosView: View {
                             Button(action: { viewModel.scanForDuplicates() }) {
                                 Label("Scan for Duplicates", systemImage: "magnifyingglass")
                                     .font(.headline)
-                                    .foregroundColor(AppTheme.ink)
+                                    .foregroundColor(Color.white)
                                     .padding()
-                                    .retroPanel(fill: AppTheme.tangerineOrange, cornerRadius: 12)
+                                    .retroPanel(fill: AppTheme.oliveGreen, cornerRadius: 12)
                             }
                             .buttonStyle(.plain)
                             .padding(.top)

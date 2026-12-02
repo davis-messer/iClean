@@ -3,7 +3,7 @@
 //  iClean
 //
 //  The app's root view: a retro segmented page picker that switches between
-//  the Sort and Duplicates screens over the shared graph-paper background.
+//  the Sort and Duplicates screens over the shared lime background.
 //
 
 import SwiftUI
@@ -16,7 +16,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
-/// Hosts the Sort and Duplicates pages over a shared graph-paper background.
+/// Hosts the Sort and Duplicates pages over a shared lime background.
 struct ContentView: View {
     @State private var selectedTab: Tab = .sort
     @State private var pendingTab: Tab?
@@ -26,7 +26,7 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            GraphPaperBackground()
+            AppTheme.indigoPurple
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {

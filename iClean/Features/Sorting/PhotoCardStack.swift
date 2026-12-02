@@ -101,7 +101,7 @@ struct PhotoCardView: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: 15)
-                .fill(.background)
+                .fill(AppTheme.limeGreen)
         )
         .clipShape(RoundedRectangle(cornerRadius: 15))
         .background(

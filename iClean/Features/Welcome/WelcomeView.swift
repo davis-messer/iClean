@@ -1,4 +1,4 @@
-/// A one-shot welcome card shown before the page picker, over the same graph-paper background.
+/// A one-shot welcome card shown before the app, over the shared lime background.
 
 
 import SwiftUI
@@ -9,18 +9,19 @@ struct WelcomeView: View {
     var body: some View {
         VStack(spacing: 24) {
             Image(systemName: "sparkles")
-                .font(.system(size: 75))
-                .foregroundColor(AppTheme.yellowOrange)
-                .retroCircle(fill: AppTheme.indigoPurple)
+                .font(.system(size: 48))
+                .foregroundColor(Color.white)
+                .frame(width: 90, height: 90)
+                .retroCircle(fill: AppTheme.plumPurple)
                 .padding(.bottom, 5)
 
             Text("Welcome to iClean!")
                 .font(.title.bold())
-                .foregroundColor(AppTheme.ink)
+                .foregroundColor(AppTheme.forestGreen)
 
-            Text("Let's clean up that camera roll.")
+            Text("Let's clean up that camera roll :)")
                 .font(.headline)
-                .foregroundColor(AppTheme.ink.opacity(0.7))
+                .foregroundColor(Color.black.opacity(0.5))
                 .multilineTextAlignment(.center)
 
             Button(action: onContinue) {
@@ -29,12 +30,12 @@ struct WelcomeView: View {
                     .foregroundColor(Color.white)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 14)
-                    .retroPanel(fill: AppTheme.tangerineOrange, cornerRadius: 12)
+                    .retroPanel(fill: AppTheme.oliveGreen, cornerRadius: 12)
             }
             .buttonStyle(.plain)
         }
         .padding(32)
-        .retroPanel(fill: AppTheme.lavenderPurple, cornerRadius: 20)
+        .retroPanel(fill: AppTheme.tangerineOrange, cornerRadius: 20)
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

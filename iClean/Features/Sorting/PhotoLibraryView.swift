@@ -20,10 +20,10 @@ struct PhotoLibraryView: View {
         VStack(spacing: 12) {
             Text("Choose a Starting Photo")
                 .font(.headline)
-                .foregroundColor(AppTheme.ink)
+                .foregroundColor(Color.black)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
-                .retroPanel()
+                .retroPanel(fill: AppTheme.tangerineOrange)
 
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 8) {

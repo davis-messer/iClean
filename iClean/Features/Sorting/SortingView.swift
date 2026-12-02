@@ -16,7 +16,7 @@ struct SortingView: View {
 
     var body: some View {
         ZStack {
-            // Transparent so ContentView's graph-paper background shows through.
+            // Transparent so ContentView's lime background shows through.
             Color.clear
 
             // Switch between loading, library selection, completion, and active sorting.
@@ -114,7 +114,7 @@ struct SortingView: View {
                                     .frame(width: 64, height: 64)
                             }
                             .buttonStyle(.plain)
-                            .retroCircle(fill: AppTheme.coral)
+                            .retroCircle(fill: AppTheme.lightYellow)
                             Text("Delete")
                                 .font(.caption.bold())
                                 .foregroundColor(AppTheme.ink)
@@ -128,7 +128,7 @@ struct SortingView: View {
                                     .frame(width: 52, height: 52)
                             }
                             .buttonStyle(.plain)
-                            .retroCircle(fill: AppTheme.coral)
+                            .retroCircle(fill: AppTheme.redOrange)
                             .opacity(viewModel.pendingDeletions.isEmpty ? 0.5 : 1)
                             .disabled(viewModel.pendingDeletions.isEmpty)
                             Text("Delete \(viewModel.pendingDeletions.count)")
@@ -144,13 +144,14 @@ struct SortingView: View {
                                     .frame(width: 64, height: 64)
                             }
                             .buttonStyle(.plain)
-                            .retroCircle(fill: AppTheme.teal)
+                            .retroCircle(fill: AppTheme.oliveGreen)
                             Text("Keep")
                                 .font(.caption.bold())
                                 .foregroundColor(AppTheme.ink)
                         }
                     }
                     .padding(.top, 20)
+                    .padding(.bottom, 16)
                 }
             }
             .onAppear {

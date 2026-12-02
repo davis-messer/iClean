@@ -2,9 +2,8 @@
 //  AppTheme.swift
 //  iClean
 //
-//  App-wide retro styling shared by every screen: the color palette,
-//  the sticker-look retroPanel/retroCircle view modifiers, and the
-//  graph-paper background.
+//  App-wide retro styling shared by every screen: the color palette and
+//  the sticker-look retroPanel/retroCircle view modifiers.
 //
 
 import SwiftUI
@@ -20,23 +19,23 @@ enum AppTheme {
     static let coral = Color(red: 1.0, green: 0.47, blue: 0.44)
 
     // Purple and Lime Color Scheme
-    static let indigoPurple = Color(red: 75 / 255, green: 0 / 255, blue: 95 / 255)
-    static let plumPurple = Color(red: 140 / 255, green: 0 / 255, blue: 180 / 255)
+    static let indigoPurple = Color(red: 112 / 255, green: 92 / 255, blue: 142 / 255)
+    static let plumPurple = Color(red: 136 / 255, green: 102 / 255, blue: 255 / 255)
     static let lavenderPurple = Color(red: 246 / 255, green: 215 / 255, blue: 255 / 255)
     
     static let limeGreen = Color(red: 219 / 255, green: 255 / 255, blue: 170 / 255)
-    static let oliveGreen = Color(red: 95 / 255.0, green: 115 / 255.0, blue: 0 / 255.0)
+    static let oliveGreen = Color(red: 83 / 255.0, green: 161 / 255.0, blue: 68 / 255.0)
     static let forestGreen = Color(red: 55 / 255.0, green: 65 / 255.0,blue: 38 / 255.0)
     
-    static let yellowOrange = Color(red: 242 / 255, green: 194 / 255, blue: 48 / 255)
-    static let tangerineOrange = Color(red: 242 / 255, green: 146 / 255, blue: 29 / 255)
+    static let tangerineOrange = Color(red: 246 / 255, green: 243 / 255, blue: 142 / 255)
+    static let lightYellow = Color(red: 255 / 255, green: 165 / 255, blue: 0 / 255)
     static let redOrange = Color(red: 242 / 255, green: 79 / 255, blue: 19 / 255)
 }
 
 /// Retro "sticker" treatments: a bold ink outline with a hard offset shadow.
 extension View {
     /// Adds a rounded filled panel, ink outline, and fixed offset shadow behind the view.
-    func retroPanel(fill: Color = AppTheme.lavenderPurple, cornerRadius: CGFloat = 14) -> some View {
+    func retroPanel(fill: Color = AppTheme.tangerineOrange, cornerRadius: CGFloat = 14) -> some View {
         background(
             ZStack {
                 RoundedRectangle(cornerRadius: cornerRadius)
@@ -63,40 +62,5 @@ extension View {
                     .stroke(AppTheme.ink, lineWidth: 2)
             }
         )
-    }
-}
-
-/// A baby-pink background with evenly spaced graph lines, like grid paper.
-struct GraphPaperBackground: View {
-    private let gridSpacing: CGFloat = 24
-
-    var body: some View {
-        Canvas { context, size in
-            var lines = Path()
-
-            // Collect vertical and horizontal grid lines, then stroke them in one pass.
-            var x: CGFloat = 0
-            while x <= size.width {
-                lines.move(to: CGPoint(x: x, y: 0))
-                lines.addLine(to: CGPoint(x: x, y: size.height))
-                x += gridSpacing
-            }
-
-            var y: CGFloat = 0
-            while y <= size.height {
-                lines.move(to: CGPoint(x: 0, y: y))
-                lines.addLine(to: CGPoint(x: size.width, y: y))
-                y += gridSpacing
-            }
-
-            context.stroke(lines, with: .color(AppTheme.oliveGreen.opacity(0.35)), lineWidth: 0.5)
-        }
-        .background(AppTheme.limeGreen)
-    }
-}
-
-struct GraphPaperBackground_Previews: PreviewProvider {
-    static var previews: some View {
-        GraphPaperBackground()
     }
 }
